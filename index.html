@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Student e-Portfolio of Muhammad Diniy Bin Zamani (A216664), Bachelor of Computer Science with Honours — TTTM2213 Mobile Application Programming, featuring ShareBites (SDG 12: Responsible Consumption and Production)." />
+  <title>Muhammad Diniy Bin Zamani (A216664) | TTTM2213 Mobile Application Programming e-Portfolio</title>
+  <style>
+    :root {
+      /* Sustainability palette inspired by SDG 12 (amber-gold) & ShareBites (teal-forest) */
+      --primary: #0f6b5e;
+      --primary-dark: #0a4d44;
+      --primary-soft: #e6f4f1;
+      --accent: #b8821c;
+      --accent-soft: #fbf4e4;
+      --bg: #f6f8f7;
+      --surface: #ffffff;
+      --text: #162421;
+      --text-muted: #4b5d59;
+      --border: #d7e2df;
+      --radius: 14px;
+      --shadow-sm: 0 2px 8px rgba(15, 43, 38, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 43, 38, 0.09);
+      --nav-height: 68px;
+      --max-w: 1120px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    /* Sticky Top Navigation */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      height: var(--nav-height);
+    }
+
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 1rem;
+      white-space: nowrap;
+    }
+
+    .brand:hover {
+      text-decoration: none;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      display: inline-block;
+      padding: 0.45rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      background-color: var(--primary-soft);
+      color: var(--primary-dark);
+      text-decoration: none;
+    }
+
+    .nav-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.45rem 0.65rem;
+      cursor: pointer;
+      color: var(--text);
+      font-size: 1.25rem;
+      line-height: 1;
+    }
+
+    /* Hero / Header */
+    .hero {
+      background: linear-gradient(135deg, #0b4f46 0%, #0f6b5e 60%, #1c8574 100%);
+      color: #ffffff;
+      padding: 4.5rem 1.25rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto -10% -60px -10%;
+      height: 110px;
+      background: radial-gradient(ellipse at center, rgba(184, 130, 28, 0.28), transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2.5rem;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .sdg-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(184, 130, 28, 0.24);
+      border: 1px solid rgba(255, 224, 150, 0.48);
+      color: #fff6dc;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 1.1rem;
+    }
+
+    .sdg-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #f3c159;
+    }
+
+    .hero h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-subtitle {
+      font-size: 1.05rem;
+      color: rgba(255, 255, 255, 0.9);
+      margin: 0 0 1.25rem;
+      font-weight: 500;
+    }
+
+    .hero-intro {
+      max-width: 660px;
+      margin: 0 0 1.5rem;
+      color: rgba(255, 255, 255, 0.93);
+      font-size: 1.02rem;
+    }
+
+    .meta-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .meta-chip {
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      padding: 0.45rem 0.85rem;
+      font-size: 0.88rem;
+      color: #ffffff;
+    }
+
+    .meta-chip strong {
+      color: #ffe39f;
+      font-weight: 700;
+      margin-right: 0.25rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.68rem 1.2rem;
+      border-radius: 10px;
+      font-size: 0.93rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+
+    .btn-light {
+      background: #ffffff;
+      color: var(--primary-dark);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-light:hover {
+      background: #f0f7f5;
+    }
+
+    .btn-outline-light {
+      background: transparent;
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background: var(--accent-soft);
+      color: #79530c;
+      border: 1px solid #e6d1a2;
+    }
+
+    .btn-secondary:hover {
+      background: #f5e8ca;
+    }
+
+    /* Avatar frame (uses accessible inline SVG monogram; easy to swap with <img>) */
+    .profile-card {
+      text-align: center;
+      padding: 1.5rem;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(6px);
+      width: 230px;
+    }
+
+    .avatar-circle {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 0.85rem;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #f3c159, #b8821c);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.3rem;
+      font-weight: 800;
+      color: #162421;
+      border: 4px solid rgba(255, 255, 255, 0.85);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .avatar-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .profile-card .pc-name {
+      font-weight: 700;
+      font-size: 0.96rem;
+      margin: 0;
+    }
+
+    .profile-card .pc-meta {
+      font-size: 0.83rem;
+      color: rgba(255, 255, 255, 0.85);
+      margin: 0.2rem 0 0;
+    }
+
+    /* Main Sections */
+    main {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 1.25rem 3.5rem;
+    }
+
+    section {
+      padding-top: 4rem;
+      scroll-margin-top: calc(var(--nav-height) + 12px);
+    }
+
+    .section-head {
+      margin-bottom: 1.75rem;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+
+    .section-head h2 {
+      margin: 0 0 0.45rem;
+      font-size: clamp(1.5rem, 2.6vw, 2rem);
+      color: var(--text);
+      letter-spacing: -0.015em;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--text-muted);
+      max-width: 720px;
+    }
+
+    /* SDG Callout Banner */
+    .sdg-banner {
+      margin-top: -1.6rem;
+      position: relative;
+      z-index: 2;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 6px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.5rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      gap: 1.15rem;
+      align-items: flex-start;
+    }
+
+    .sdg-badge-box {
+      flex-shrink: 0;
+      width: 64px;
+      height: 64px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .sdg-badge-box span:first-child {
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      opacity: 0.92;
+    }
+
+    .sdg-badge-box span:last-child {
+      font-size: 1.5rem;
+    }
+
+    .sdg-banner h3 {
+      margin: 0 0 0.25rem;
+      font-size: 1.08rem;
+      color: var(--text);
+    }
+
+    .sdg-banner p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    /* Card Grids */
+    .labs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .video-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #102420;
+      overflow: hidden;
+    }
+
+    .video-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      text-align: center;
+      background: linear-gradient(135deg, #16332e, #204c45);
+      color: #f4f7f6;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .placeholder-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 2px dashed rgba(243, 193, 89, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.75rem;
+      font-size: 1.2rem;
+      color: #f3c159;
+    }
+
+    .video-placeholder strong {
+      font-size: 1rem;
+      margin-bottom: 0.35rem;
+      color: #fff6dc;
+    }
+
+    .video-placeholder p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: rgba(255, 255, 255, 0.8);
+      max-width: 300px;
+    }
+
+    .card-body {
+      padding: 1.35rem 1.4rem 1.45rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      flex: 1;
+    }
+
+    .card-tag-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      letter-spacing: 0.02em;
+    }
+
+    .tag-amber {
+      background: var(--accent-soft);
+      color: #7c560d;
+      border: 1px solid #ead5a7;
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 1.18rem;
+      color: var(--text);
+    }
+
+    .card-desc {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    .reflection-box {
+      margin-top: auto;
+      padding: 0.9rem 1rem;
+      background: #f2f7f5;
+      border-left: 3.5px solid var(--primary);
+      border-radius: 0 10px 10px 0;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .reflection-box strong {
+      display: block;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary-dark);
+      margin-bottom: 0.25rem;
+    }
+
+    .feature-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .feature-pill {
+      font-size: 0.77rem;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      background: #eef2f1;
+      color: var(--text-muted);
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      padding-top: 0.4rem;
+    }
+
+    .notice-note {
+      font-size: 0.78rem;
+      color: #7c560d;
+      background: var(--accent-soft);
+      border: 1px dashed #d6b66f;
+      padding: 0.35rem 0.65rem;
+      border-radius: 8px;
+      display: inline-block;
+    }
+
+    /* Reflection Section */
+    .journey-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.85rem 2rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .journey-panel p {
+      margin: 0 0 1rem;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .journey-panel p:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.9rem;
+      margin-top: 1.5rem;
+    }
+
+    .step-box {
+      background: var(--primary-soft);
+      border: 1px solid #cce3de;
+      border-radius: 10px;
+      padding: 0.85rem 0.95rem;
+    }
+
+    .step-box strong {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--primary-dark);
+      margin-bottom: 0.2rem;
+    }
+
+    .step-box span {
+      font-size: 0.88rem;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Skills Section */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .skill-group {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.35rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .skill-group h3 {
+      margin: 0 0 0.75rem;
+      font-size: 0.98rem;
+      color: var(--primary-dark);
+    }
+
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.48rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .chip-list li {
+      padding: 0.35rem 0.7rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: #f0f5f4;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    /* Resources Section */
+    .resources-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .resource-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .resource-card h3 {
+      margin: 0 0 0.75rem;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    .resource-list {
+      margin: 0;
+      padding-left: 1.15rem;
+      color: var(--text-muted);
+      font-size: 0.93rem;
+    }
+
+    .resource-list li {
+      margin-bottom: 0.5rem;
+    }
+
+    .ai-note {
+      background: var(--accent-soft);
+      border-color: #e6d1a2;
+    }
+
+    .ai-note p {
+      margin: 0;
+      color: #4f3a12;
+      font-size: 0.94rem;
+    }
+
+    /* Footer */
+    footer {
+      background: #102420;
+      color: #d6e4e0;
+      padding: 2rem 1.25rem;
+      margin-top: 2rem;
+    }
+
+    .footer-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .footer-inner p {
+      margin: 0;
+    }
+
+    .footer-inner a {
+      color: #f3c159;
+      font-weight: 600;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 820px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+        text-align: left;
+      }
+
+      .profile-card {
+        width: 100%;
+        max-width: 300px;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .labs-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .nav-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: var(--nav-height);
+        left: 0;
+        right: 0;
+        background: #ffffff;
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: stretch;
+        padding: 0.75rem 1.25rem 1rem;
+        box-shadow: var(--shadow-md);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        padding: 0.65rem 0.75rem;
+      }
+
+      .hero {
+        padding: 3rem 1.25rem 3.25rem;
+      }
+
+      .sdg-banner {
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .journey-panel {
+        padding: 1.35rem 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Navigation Bar -->
+  <nav class="site-nav" aria-label="Primary navigation">
+    <div class="nav-inner">
+      <a href="#home" class="brand" aria-label="Go to Home section">
+        <span class="brand-badge" aria-hidden="true">SB</span>
+        <span>ShareBites · e-Portfolio</span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="navToggle"
+        aria-expanded="false"
+        aria-controls="navLinks"
+        aria-label="Toggle navigation menu"
+      >&#9776;</button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#labs">Labs</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#reflection">Reflection</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#resources">Resources</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero / Home Section -->
+  <header class="hero" id="home">
+    <div class="hero-inner">
+      <div>
+        <div class="sdg-pill">
+          <span class="sdg-dot" aria-hidden="true"></span>
+          <span>SDG 12 · Responsible Consumption &amp; Production</span>
+        </div>
+
+        <h1>Muhammad Diniy Bin Zamani</h1>
+        <p class="hero-subtitle">TTTM2213 Mobile Application Programming e-Portfolio · Universiti Kebangsaan Malaysia (UKM)</p>
+
+        <p class="hero-intro">
+          I am an undergraduate student at UKM learning how to build modern, connected Android applications using Kotlin and Jetpack Compose. Across five progressive labs and two ShareBites projects, this portfolio documents my growth from designing my first screen to integrating local persistence, cloud databases, REST APIs, and GPS sensors.
+        </p>
+
+        <div class="meta-grid">
+          <div class="meta-chip"><strong>Matric No:</strong> A216664</div>
+          <div class="meta-chip"><strong>Programme:</strong> Bachelor of Computer Science with Honours, FTSM UKM</div>
+          <div class="meta-chip"><strong>Course:</strong> TTTM2213 Mobile Application Programming</div>
+          <div class="meta-chip"><strong>Instructor:</strong> Mohamad Norizal Bin Abdullah</div>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#labs" class="btn btn-light">Explore Labs 1–5</a>
+          <a href="#projects" class="btn btn-outline-light">View ShareBites Projects</a>
+        </div>
+      </div>
+
+      <aside class="profile-card" aria-label="Student profile card">
+        <!-- Profile photo embedded inline as base64 data URI (single-file GitHub Pages ready) -->
+        <div class="avatar-circle">
+          <img src="data:image/jpeg;base64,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" alt="Profile picture of Muhammad Diniy Bin Zamani" />
+        </div>
+        <p class="pc-name">Muhammad Diniy Bin Zamani</p>
+        <p class="pc-meta">A216664 · FTSM, UKM</p>
+        <p class="pc-meta">Developer of ShareBites</p>
+      </aside>
+    </div>
+  </header>
+
+  <main>
+    <!-- SDG Theme Statement -->
+    <div class="sdg-banner" role="region" aria-label="SDG Theme Statement">
+      <div class="sdg-badge-box" aria-hidden="true">
+        <span>SDG</span>
+        <span>12</span>
+      </div>
+      <div>
+        <h3>Why SDG 12: Responsible Consumption and Production Matters to Me</h3>
+        <p>
+          Everyday edible food goes to waste simply because households and small businesses have no easy way to share surplus before it spoils. By connecting surplus food directly to nearby community fridges, <strong>ShareBites</strong> promotes responsible consumption while also supporting <strong>SDG 2 (Zero Hunger)</strong> as a secondary community impact.
+        </p>
+      </div>
+    </div>
+
+    <!-- Labs Section -->
+    <section id="labs" aria-labelledby="labs-heading">
+      <div class="section-head">
+        <span class="section-kicker">Coursework Showcase</span>
+        <h2 id="labs-heading">Labs 1 – 5</h2>
+        <p>Step-by-step hands-on labs progressing from Jetpack Compose UI layouts to persistent Room databases.</p>
+      </div>
+
+      <div class="labs-grid">
+        <!-- Lab 1 -->
+        <article class="card">
+          <div class="video-wrap">
+            <iframe
+              src="https://www.youtube.com/embed/e1Uqm2pj4uI"
+              title="Lab 1: User Interface (UI) with Jetpack Compose"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="card-body">
+            <div class="card-tag-row">
+              <span class="tag">Lab 1</span>
+              <span class="feature-pill">UI Basics</span>
+            </div>
+            <h3>Lab 1: User Interface (UI)</h3>
+            <p class="card-desc">Building foundational Android screens declaratively using Kotlin and Jetpack Compose layouts such as Column, Row, Text, Image, and Modifier styling.</p>
+            <div class="reflection-box">
+              <strong>Reflection</strong>
+              Learning declarative UI felt very different from traditional drag-and-drop layouts at first, especially managing spacing and alignment with Modifiers. Seeing my first Compose screen render cleanly on the emulator gave me confidence in structuring reusable composable functions.
+            </div>
+          </div>
+        </article>
+
+        <!-- Lab 2 -->
+        <article class="card">
+          <div class="video-wrap">
+            <iframe
+              src="https://www.youtube.com/embed/bxjRHaJTZec"
+              title="Lab 2: User Interaction and State Management"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="card-body">
+            <div class="card-tag-row">
+              <span class="tag">Lab 2</span>
+              <span class="feature-pill">Interaction &amp; State</span>
+            </div>
+            <h3>Lab 2: Interaction</h3>
+            <p class="card-desc">Handling user input, buttons, text fields, and reactive UI updates using Compose state primitives such as <code>remember</code> and <code>mutableStateOf</code>.</p>
+            <div class="reflection-box">
+              <strong>Reflection</strong>
+              This lab helped me understand recomposition and why UI only updates automatically when it reads tracked state objects. Practicing input validation and button handlers made the app feel genuinely interactive rather than just a static mockup.
+            </div>
+          </div>
+        </article>
+
+        <!-- Lab 3 -->
+        <article class="card">
+          <div class="video-wrap">
+            <iframe
+              src="https://www.youtube.com/embed/QMNhiZvEHxg"
+              title="Lab 3: Material Design 3 Theming and Components"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="card-body">
+            <div class="card-tag-row">
+              <span class="tag">Lab 3</span>
+              <span class="feature-pill">Material 3</span>
+            </div>
+            <h3>Lab 3: Material Design</h3>
+            <p class="card-desc">Applying Material 3 color schemes, typography, cards, chips, and consistent visual hierarchy to create a cohesive and accessible mobile interface.</p>
+            <div class="reflection-box">
+              <strong>Reflection</strong>
+              Applying Material 3 design tokens instantly lifted the readability and visual polish of the app compared with hard-coded colors. It taught me how spacing, contrast, and card elevation guide users toward key actions naturally.
+            </div>
+          </div>
+        </article>
+
+        <!-- Lab 4 -->
+        <article class="card">
+          <div class="video-wrap">
+            <iframe
+              src="https://www.youtube.com/embed/C6wIPRqH-ro"
+              title="Lab 4: Multi-Screen Navigation with Navigation Compose"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="card-body">
+            <div class="card-tag-row">
+              <span class="tag">Lab 4</span>
+              <span class="feature-pill">Navigation</span>
+            </div>
+            <h3>Lab 4: Navigation</h3>
+            <p class="card-desc">Connecting multiple composable screens using Jetpack Navigation Compose, <code>NavHost</code>, route arguments, bottom navigation bars, and clean back-stack handling.</p>
+            <div class="reflection-box">
+              <strong>Reflection</strong>
+              Routing between screens while preserving tab state and safely passing parameters was a major milestone for organizing a real app. Debugging route arguments also taught me to encode dynamic strings so special characters never break navigation.
+            </div>
+          </div>
+        </article>
+
+        <!-- Lab 5 -->
+        <article class="card">
+          <div class="video-wrap">
+            <iframe
+              src="https://www.youtube.com/embed/MnkCdRN8CVI"
+              title="Lab 5: Local Persistence with Room Database"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="card-body">
+            <div class="card-tag-row">
+              <span class="tag">Lab 5</span>
+              <span class="feature-pill">Room / SQLite</span>
+            </div>
+            <h3>Lab 5: Room Database</h3>
+            <p class="card-desc">Implementing offline-ready local persistence using Room Entity, DAO, Database, Repository, and ViewModel with reactive <code>Flow</code> updates.</p>
+            <div class="reflection-box">
+              <strong>Reflection</strong>
+              Moving from temporary in-memory lists to Room showed me how real Android apps protect user data across restarts. Connecting DAO queries directly to StateFlow kept the UI automatically synchronized whenever records were inserted or deleted.
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" aria-labelledby="projects-heading">
+      <div class="section-head">
+        <span class="section-kicker">Applied App Development</span>
+        <h2 id="projects-heading">ShareBites Projects</h2>
+        <p>Two milestones evolving ShareBites from a multi-screen Jetpack Compose prototype into a connected, cloud-synced, sensor-aware Android application.</p>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Project 1 -->
+        <article class="card">
+          <div class="video-wrap">
+            <iframe
+              src="https://www.youtube.com/embed/lskmNwwI8hc"
+              title="Project 1 VSR: ShareBites Multi-Screen Food Sharing App"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="card-body">
+            <div class="card-tag-row">
+              <span class="tag">Project 1 · Lab 4 + Features</span>
+              <span class="tag tag-amber">SDG 12</span>
+            </div>
+            <h3>ShareBites (Version 1)</h3>
+            <p class="card-desc">
+              <strong>Problem Statement:</strong> Community members often struggle to share surplus food before it spoils due to a lack of centralized visibility into nearby community fridges. ShareBites solves this with a 5-tab navigation flow (Feed, Donate, Calculation, Summary List, Profile) plus Detail and Directions screens backed by a shared ViewModel that tracks food items and estimates CO<sub>2</sub> and methane prevented.
+            </p>
+            <div class="feature-pills">
+              <span class="feature-pill">Jetpack Compose</span>
+              <span class="feature-pill">Navigation Compose</span>
+              <span class="feature-pill">MVVM + StateFlow</span>
+              <span class="feature-pill">SDG 12 Metrics</span>
+            </div>
+            <div class="reflection-box">
+              <strong>Lessons Learned</strong>
+              Building Project 1 taught me how important a single shared ViewModel is when five tabs and detail views depend on the same data. I also learned to keep form validation, search filtering, and delete confirmations clear so users cannot accidentally break state.
+            </div>
+            <div class="card-actions">
+              <!-- TODO: Replace URL below with your actual Project 1 GitHub repository URL -->
+              <a href="https://github.com/YOUR-USERNAME/ShareBites-Project1" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                View on GitHub &#8599;
+              </a>
+            </div>
+            <!-- Remove this notice after updating your GitHub URL -->
+            <span class="notice-note">Update Project 1 GitHub link in <code>index.html</code> before final submission.</span>
+          </div>
+        </article>
+
+        <!-- Project 2 (GitHub Pending) -->
+        <article class="card">
+          <div class="video-wrap">
+            <iframe
+              src="https://www.youtube.com/embed/q6n5cCYEV4k"
+              title="Project 2 VSR: ShareBites Connected App (Room, Firestore, API &amp; GPS)"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="card-body">
+            <div class="card-tag-row">
+              <span class="tag">Project 2 · 9 Screens + API, Cloud &amp; GPS</span>
+              <span class="tag tag-amber">SDG 12 · SDG 2</span>
+            </div>
+            <h3>ShareBites (Version 2 — Connected)</h3>
+            <p class="card-desc">
+              <strong>Problem Statement:</strong> Static local listings cannot reflect real-time community donations, verified food information, or a user's proximity to drop-off hubs. ShareBites v2 expands to 9 screens by integrating Room for offline storage, Firebase Firestore for real-time community donations, the OpenFoodFacts REST API via Retrofit for product/barcode lookup, and GPS via <code>FusedLocationProviderClient</code> for live coordinates and hub distance.
+            </p>
+            <div class="feature-pills">
+              <span class="feature-pill">Room SQLite</span>
+              <span class="feature-pill">Firebase Firestore</span>
+              <span class="feature-pill">OpenFoodFacts API</span>
+              <span class="feature-pill">Retrofit &amp; Gson</span>
+              <span class="feature-pill">GPS Location</span>
+            </div>
+            <div class="reflection-box">
+              <strong>Lessons Learned</strong>
+              Integrating four technical pillars together reinforced clean MVVM separation: keeping Retrofit calls, Room DAOs, Firestore snapshot listeners (<code>callbackFlow</code> + <code>awaitClose</code>), and runtime permission checks out of composables made debugging far easier. I also learned the practical difference between offline local persistence and real-time cloud syncing—and why proper security rules matter beyond student test mode.
+            </div>
+            <div class="card-actions">
+              <!-- TODO: Replace URL below with your actual Project 2 GitHub repository URL -->
+              <a href="https://github.com/YOUR-USERNAME/ShareBites-Project2" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                View on GitHub &#8599;
+              </a>
+              <a href="#resources" class="btn btn-secondary">View Tech Stack</a>
+            </div>
+            <!-- Remove this notice after updating your GitHub URL -->
+            <span class="notice-note">Update Project 2 GitHub link in <code>index.html</code> before final submission.</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Reflection Section -->
+    <section id="reflection" aria-labelledby="reflection-heading">
+      <div class="section-head">
+        <span class="section-kicker">Growth &amp; Takeaways</span>
+        <h2 id="reflection-heading">Reflection &amp; Learning Journey</h2>
+        <p>Looking back at the full progression from Lab 1 through ShareBites Project 2.</p>
+      </div>
+
+      <div class="journey-panel">
+        <p>
+          Starting with Lab 1, building a single screen in Jetpack Compose felt unfamiliar, and small layout or Gradle issues took time to troubleshoot. By Labs 2 through 4, state management, Material 3 theming, and multi-screen navigation clicked together, giving me the structure needed to bring ShareBites to life in Project 1.
+        </p>
+        <p>
+          Adding Room in Lab 5 and then connecting Firebase Firestore, OpenFoodFacts REST API, and GPS location in Project 2 pushed me to think like a complete Android developer rather than just designing screens. Overall, this course taught me how to combine clean architecture, asynchronous coroutines, real-world APIs, and hardware sensors to solve a meaningful sustainability challenge under SDG 12.
+        </p>
+
+        <div class="timeline-row" aria-label="Learning progression summary">
+          <div class="step-box">
+            <strong>Labs 1 – 2</strong>
+            <span>Compose UI &amp; State</span>
+          </div>
+          <div class="step-box">
+            <strong>Lab 3</strong>
+            <span>Material Design 3</span>
+          </div>
+          <div class="step-box">
+            <strong>Lab 4 &amp; Project 1</strong>
+            <span>Navigation &amp; ViewModel</span>
+          </div>
+          <div class="step-box">
+            <strong>Lab 5</strong>
+            <span>Offline Room DB</span>
+          </div>
+          <div class="step-box">
+            <strong>Project 2</strong>
+            <span>API, Firestore &amp; GPS</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" aria-labelledby="skills-heading">
+      <div class="section-head">
+        <span class="section-kicker">Capabilities</span>
+        <h2 id="skills-heading">Skills &amp; Tech Stack</h2>
+        <p>Tools, frameworks, and platform capabilities applied across Labs 1–5 and ShareBites.</p>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-group">
+          <h3>Language &amp; UI</h3>
+          <ul class="chip-list">
+            <li>Kotlin</li>
+            <li>Jetpack Compose</li>
+            <li>Material Design 3</li>
+            <li>Navigation Compose</li>
+            <li>Responsive Layouts</li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <h3>Architecture &amp; Async</h3>
+          <ul class="chip-list">
+            <li>MVVM</li>
+            <li>StateFlow</li>
+            <li>Kotlin Coroutines</li>
+            <li>callbackFlow</li>
+            <li>ViewModel Factory</li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <h3>Data, API &amp; Cloud</h3>
+          <ul class="chip-list">
+            <li>Room Database (SQLite)</li>
+            <li>Firebase Firestore</li>
+            <li>Retrofit</li>
+            <li>Gson Converter</li>
+            <li>OpenFoodFacts REST API</li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <h3>Device &amp; Workflow</h3>
+          <ul class="chip-list">
+            <li>FusedLocationProvider (GPS)</li>
+            <li>Runtime Permissions</li>
+            <li>Haversine Distance Math</li>
+            <li>Android Studio</li>
+            <li>Git &amp; GitHub Pages</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Resources & Acknowledgement Section -->
+    <section id="resources" aria-labelledby="resources-heading">
+      <div class="section-head">
+        <span class="section-kicker">References &amp; Transparency</span>
+        <h2 id="resources-heading">Resources &amp; Acknowledgements</h2>
+        <p>Key libraries, external APIs, documentation, and tool acknowledgements supporting this project.</p>
+      </div>
+
+      <div class="resources-grid">
+        <div class="resource-card">
+          <h3>APIs, Libraries &amp; Documentation</h3>
+          <ul class="resource-list">
+            <li><a href="https://world.openfoodfacts.org/" target="_blank" rel="noopener noreferrer">OpenFoodFacts Public REST API</a> — live product keyword &amp; barcode food data.</li>
+            <li><a href="https://developer.android.com/compose" target="_blank" rel="noopener noreferrer">Android Developers — Jetpack Compose &amp; Material 3</a> — declarative UI, Navigation Compose, and Room guides.</li>
+            <li><a href="https://firebase.google.com/docs/firestore" target="_blank" rel="noopener noreferrer">Firebase Cloud Firestore Documentation</a> — real-time cloud collection sync (<code>asia-southeast1</code>).</li>
+            <li><a href="https://square.github.io/retrofit/" target="_blank" rel="noopener noreferrer">Retrofit &amp; Gson Converter</a> — HTTP client and JSON deserialization for Kotlin.</li>
+            <li><a href="https://developers.google.com/android/reference/com/google/android/gms/location/FusedLocationProviderClient" target="_blank" rel="noopener noreferrer">Google Play Services Location API</a> — GPS coordinate retrieval with runtime fine/coarse permissions.</li>
+            <li><a href="https://sdgs.un.org/goals/goal12" target="_blank" rel="noopener noreferrer">UN SDG 12: Responsible Consumption &amp; Production</a> (secondary link: <a href="https://sdgs.un.org/goals/goal2" target="_blank" rel="noopener noreferrer">SDG 2: Zero Hunger</a>).</li>
+          </ul>
+        </div>
+
+        <div class="resource-card ai-note">
+          <h3>Acknowledgement of AI Assistance</h3>
+          <p>
+            Generative AI tools (Gemini) were used transparently as a learning and productivity assistant during development and documentation — specifically for troubleshooting Android Studio environment setup, reviewing MVVM/Compose/Retrofit/Firestore integration code, checking runtime permission handling, and drafting the responsive HTML structure for this e-Portfolio. All app architecture choices, testing, emulator verification, Firebase console setup, video recordings, and final reflections were completed and verified by the student.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <p>&copy; 2026 Muhammad Diniy Bin Zamani (A216664) · Universiti Kebangsaan Malaysia (UKM)</p>
+      <p><a href="#home">Back to top &#8593;</a></p>
+    </div>
+  </footer>
+
+  <!-- Minimal inline JS for mobile menu toggle & active scroll spy -->
+  <script>
+    (function () {
+      var toggle = document.getElementById("navToggle");
+      var navLinks = document.getElementById("navLinks");
+      var links = navLinks ? navLinks.querySelectorAll("a") : [];
+
+      if (toggle && navLinks) {
+        toggle.addEventListener("click", function () {
+          var isOpen = navLinks.classList.toggle("open");
+          toggle.setAttribute("aria-expanded", String(isOpen));
+        });
+
+        links.forEach(function (link) {
+          link.addEventListener("click", function () {
+            navLinks.classList.remove("open");
+            toggle.setAttribute("aria-expanded", "false");
+          });
+        });
+      }
+
+      if ("IntersectionObserver" in window && links.length) {
+        var sections = ["home", "labs", "projects", "reflection", "skills", "resources"]
+          .map(function (id) { return document.getElementById(id); })
+          .filter(Boolean);
+
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              var id = entry.target.getAttribute("id");
+              links.forEach(function (a) {
+                a.classList.toggle("active", a.getAttribute("href") === "#" + id);
+              });
+            }
+          });
+        }, { rootMargin: "-35% 0px -55% 0px", threshold: 0 });
+
+        sections.forEach(function (sec) { observer.observe(sec); });
+      }
+    })();
+  </script>
+</body>
+</html>
